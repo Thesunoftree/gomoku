@@ -1,2 +1,38 @@
-# gomoku
-A local Gomoku game with AI and responsive board UI.
+# 落子之间 · 五子棋
+
+这是一个可以直接在本地运行的五子棋游戏，支持人机对战和双人对战。
+
+> 这是我（Thesunoftree）第一次使用 Codex 完成的游戏项目。
+
+## 功能
+
+- 15×15 棋盘与 Canvas 绘制
+- 人机对战：悠闲、专注、大师三种难度
+- 双人对战模式
+- 五连胜负判定、和棋判定与获胜棋子高亮
+- 悔棋、重新开始、落子记录和坐标显示
+- 本地战绩保存与音效开关
+- 适配桌面端和移动端屏幕
+
+## 运行
+
+无需安装依赖，直接打开 `index.html` 即可运行。
+
+也可以在项目目录启动一个静态服务器：
+
+```powershell
+python -m http.server 4173
+```
+
+然后访问 <http://localhost:4173>。
+
+## 技术栈
+
+- HTML
+- CSS
+- Vanilla JavaScript
+- Canvas API
+
+## 项目初衷
+
+这是一次从界面设计、棋盘绘制到游戏规则和 AI 对手实现的完整练习，也是我第一次使用 Codex 从零完成一个可以运行的游戏。
