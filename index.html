@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#151d2b" />
+    <title>落子之间 · 五子棋</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup" aria-label="落子之间五子棋">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <p class="eyebrow">LOCAL TABLE</p>
+            <h1>落子之间</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="local-pill"><span class="pulse"></span> 本地对局</span>
+          <button id="soundToggle" class="icon-button" type="button" title="切换音效" aria-label="切换音效">◖</button>
+        </div>
+      </header>
+
+      <section class="game-layout" aria-label="五子棋对局">
+        <section class="board-column">
+          <div class="game-head">
+            <div>
+              <p class="eyebrow">ROUND <span id="roundNumber">01</span></p>
+              <h2 id="gameTitle">黑方先行</h2>
+              <p id="gameSubtitle" class="muted-copy">沉着布局，寻找连续五子。</p>
+            </div>
+            <div class="turn-chip" id="turnChip"><span class="turn-dot black"></span><span id="turnLabel">黑方回合</span></div>
+          </div>
+
+          <div class="board-frame">
+            <div class="board-glow" aria-hidden="true"></div>
+            <canvas id="board" width="720" height="720" aria-label="15乘15五子棋棋盘" role="grid" tabindex="0"></canvas>
+            <div class="board-corner top-left" aria-hidden="true"></div>
+            <div class="board-corner bottom-right" aria-hidden="true"></div>
+          </div>
+
+          <div class="board-footer">
+            <div class="last-move" id="lastMove"><span class="last-move-dot"></span><span>等待第一步落子</span></div>
+            <div class="move-count"><span id="moveCount">0</span> / 225</div>
+          </div>
+        </section>
+
+        <aside class="control-column">
+          <section class="panel score-panel">
+            <div class="panel-label"><span>战绩</span><span class="panel-index">01</span></div>
+            <div class="score-grid">
+              <div class="score-block">
+                <span class="player-swatch black"></span>
+                <span class="score-name">黑方</span>
+                <strong id="blackScore">0</strong>
+              </div>
+              <div class="score-divider">:</div>
+              <div class="score-block light-score">
+                <span class="player-swatch white"></span>
+                <span class="score-name">白方</span>
+                <strong id="whiteScore">0</strong>
+              </div>
+            </div>
+            <div class="streak" id="streakText">准备开局</div>
+          </section>
+
+          <section class="panel settings-panel">
+            <div class="panel-label"><span>对局设置</span><span class="panel-index">02</span></div>
+            <label class="field-label" for="modeSelect">模式</label>
+            <div class="select-wrap">
+              <select id="modeSelect" aria-label="选择游戏模式">
+                <option value="bot">人机对战</option>
+                <option value="local">双人对战</option>
+              </select>
+            </div>
+            <label class="field-label" for="difficultySelect">难度</label>
+            <div class="segmented-control" id="difficultyControl">
+              <button type="button" data-difficulty="easy">悠闲</button>
+              <button type="button" data-difficulty="normal" class="active">专注</button>
+              <button type="button" data-difficulty="hard">大师</button>
+            </div>
+            <div class="side-note" id="sideNote"><span class="mini-ring"></span> 你执黑 · 先手</div>
+          </section>
+
+          <section class="panel actions-panel">
+            <div class="panel-label"><span>操作</span><span class="panel-index">03</span></div>
+            <button id="newGame" class="primary-button" type="button"><span class="button-icon">＋</span> 新开一局</button>
+            <button id="undoMove" class="secondary-button" type="button"><span class="button-icon">↶</span> 悔棋 <span class="button-hint">⌘ Z</span></button>
+          </section>
+
+          <section class="panel history-panel">
+            <div class="panel-label"><span>落子记录</span><span class="panel-index">04</span></div>
+            <div class="history-list" id="historyList" aria-live="polite">
+              <div class="empty-history">对局开始后，记录会显示在这里</div>
+            </div>
+          </section>
+
+          <p class="footer-note"><span class="footer-line"></span> 静心 · 观势 · 落子</p>
+        </aside>
+      </section>
+
+      <div class="result-overlay" id="resultOverlay" aria-hidden="true">
+        <div class="result-modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+          <span class="result-kicker">ROUND COMPLETE</span>
+          <h2 id="resultTitle">黑方胜出</h2>
+          <p id="resultCopy">五子相连，漂亮的一局。</p>
+          <div class="result-actions">
+            <button id="closeResult" class="secondary-button" type="button">查看棋盘</button>
+            <button id="resultNewGame" class="primary-button" type="button"><span class="button-icon">＋</span> 再来一局</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
